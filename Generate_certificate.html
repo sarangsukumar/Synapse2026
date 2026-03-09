@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNAPSE 2026 | Administration</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --poster-pink: #d11fb7;
+            --poster-blue: #1fc1d1;
+            --poster-purple: #741fd1;
+            --background-dark: #07060f;
+        }
+
+        body, html {
+            height: 100%; margin: 0;
+            background-color: var(--background-dark);
+            color: white; font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        #particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+        .hero-section {
+            position: relative; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 10; text-align: center;
+            background: radial-gradient(circle at center, rgba(116, 31, 209, 0.15) 0%, transparent 70%);
+        }
+
+        .glitch-title {
+            font-family: 'Orbitron', sans-serif; font-size: 5rem; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 10px;
+            color: var(--poster-blue); text-shadow: 0 0 20px var(--poster-blue);
+        }
+
+        /* Birthday Section Hidden Initially */
+        #birthday-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--background-dark); z-index: 100;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 20px;
+        }
+
+        .bday-word { display: inline-block; margin-right: 12px; opacity: 0; font-family: 'Orbitron', sans-serif; }
+
+        .launch-btn {
+            background: linear-gradient(135deg, var(--poster-blue), var(--poster-purple));
+            border: none; padding: 18px 45px; color: white;
+            font-family: 'Orbitron', sans-serif; font-weight: 700;
+            border-radius: 50px; margin-top: 40px; transition: 0.3s;
+            text-decoration: none; display: inline-block; cursor: pointer;
+            box-shadow: 0 0 15px rgba(31, 193, 209, 0.4);
+        }
+
+        .launch-btn:hover {
+            box-shadow: 0 0 30px var(--poster-pink);
+            transform: scale(1.05);
+        }
+
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(31, 193, 209, 0.3);
+            border-radius: 15px; padding: 20px; display: inline-flex; gap: 20px;
+        }
+
+        .count-number { font-size: 2.5rem; font-weight: 900; font-family: 'Orbitron'; color: var(--poster-pink); }
+        
+        .typewriter-sub { font-family: 'Orbitron', sans-serif; color: var(--poster-blue); letter-spacing: 2px; }
+
+        @media (max-width: 768px) {
+            .glitch-title { font-size: 2.5rem; }
+            .bday-word { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="main-site" class="hero-section container">
+        <div class="animate__animated animate__fadeIn">
+            <p class="typewriter-sub mb-3">SYSTEM STATUS: ACTIVE</p>
+            <h1 class="glitch-title animate__animated animate__pulse animate__infinite">SYNAPSE 2026</h1>
+            <div id="launch-notice" class="mb-4 text-white-50">Internal Module: Certification Engine v2.4</div>
+            
+            <div class="countdown-box">
+                <div class="count-item"><span class="count-number" id="days">00</span><br><small>Days</small></div>
+                <div class="count-item"><span class="count-number" id="hours">00</span><br><small>Hours</small></div>
+                <div class="count-item"><span class="count-number" id="minutes">00</span><br><small>Mins</small></div>
+                <div class="count-item"><span class="count-number" id="seconds">00</span><br><small>Secs</small></div>
+            </div>
+
+            <br>
+            <a href="javascript:void(0)" onclick="revealSurprise()" class="launch-btn animate__animated animate__zoomInUp">
+                GENERATE PARTICIPATION CERTIFICATE
+            </a>
+            <p class="mt-5 text-secondary" style="font-size: 0.8rem;">ENGINEERED BY TEAM CT, GRWPC</p>
+        </div>
+    </div>
+
+    <div id="birthday-overlay">
+        <div class="container">
+            <code class="text-info mb-4 d-block animate__animated animate__fadeInDown">> exec_birthday_script.sh --target="Sulekha Teacher"</code>
+            <div id="animated-message" class="display-3 mb-4">
+                </div>
+            <hr style="border-color: var(--poster-purple); width: 50%; margin: 30px auto;">
+            <div id="sub-message" class="mt-4">
+                </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <script>
+        // Theme-accurate Particles
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 100 },
+                "color": { "value": ["#d11fb7", "#1fc1d1", "#741fd1"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.6 },
+                "size": { "value": 3 },
+                "line_linked": { "enable": true, "distance": 150, "color": "#741fd1", "opacity": 0.4, "width": 1 },
+                "move": { "enable": true, "speed": 2.5 }
+            }
+        });
+
+        function revealSurprise() {
+            const main = document.getElementById('main-site');
+            const overlay = document.getElementById('birthday-overlay');
+            
+            // Dramatic site failure effect
+            main.classList.add('animate__animated', 'animate__hinge'); 
+            
+            setTimeout(() => {
+                main.style.display = 'none';
+                overlay.style.display = 'flex';
+                startWordSequence();
+                continuousConfetti();
+            }, 2100);
+        }
+
+        function startWordSequence() {
+            const titleText = "HAPPY BIRTHDAY SULEKHA TEACHER!";
+            const friendText = "To a brilliant colleague and an even better friend. You make the complex logic of life look easy.";
+            
+            const titleContainer = document.getElementById('animated-message');
+            const friendContainer = document.getElementById('sub-message');
+
+            // Header Words
+            titleText.split(" ").forEach((word, i) => {
+                let span = document.createElement('span');
+                span.innerText = word;
+                span.className = "bday-word animate__animated animate__jackInTheBox";
+                span.style.color = (i % 2 === 0) ? "var(--poster-pink)" : "var(--poster-blue)";
+                span.style.animationDelay = `${i * 0.4}s`;
+                span.style.opacity = "1";
+                titleContainer.appendChild(span);
+            });
+
+            // Friendship Message Words
+            setTimeout(() => {
+                friendText.split(" ").forEach((word, i) => {
+                    let span = document.createElement('span');
+                    span.innerText = word;
+                    span.className = "bday-word animate__animated animate__fadeInRight";
+                    span.style.animationDelay = `${i * 0.15}s`;
+                    span.style.opacity = "1";
+                    span.style.fontSize = "1.6rem";
+                    span.style.fontFamily = "'Poppins', sans-serif";
+                    friendContainer.appendChild(span);
+                });
+            }, 3000);
+        }
+
+        function continuousConfetti() {
+            var end = Date.now() + (15 * 1000);
+            var colors = ['#d11fb7', '#1fc1d1', '#741fd1', '#ffffff'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // Countdown Logic
+        const launchDate = new Date("March 17, 2026 09:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+            document.getElementById("days").innerHTML = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>
